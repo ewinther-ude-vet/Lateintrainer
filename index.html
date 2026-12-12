@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Latein Lektion 22 &amp; 23 – Vokabel-, Grammatik- &amp; Übersetzungstrainer</title>
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #efece4;
+      --text: #1f2328;
+      --text-muted: #57606a;
+      --accent: #9a3412;
+      --accent-soft: #ffedd5;
+      --accent-ink: #ffffff;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --err: #b91c1c;
+      --err-soft: #fee2e2;
+      --border: #d8d3c8;
+      --shadow: 0 2px 10px rgb(0 0 0 / 0.06);
+      --radius: 14px;
+      --target-size: 24px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      --font-serif: Georgia, "Times New Roman", serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141619;
+        --surface: #1e2227;
+        --surface-alt: #282d34;
+        --text: #f0f2f5;
+        --text-muted: #a1aab5;
+        --accent: #fb923c;
+        --accent-soft: #431407;
+        --accent-ink: #141619;
+        --ok: #4ade80;
+        --ok-soft: #052e16;
+        --err: #f87171;
+        --err-soft: #450a0a;
+        --border: #363c45;
+        --shadow: 0 2px 12px rgb(0 0 0 / 0.35);
+      }
+    }
+
+    @media (pointer: coarse) {
+      :root {
+        --target-size: 44px;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden]:not([hidden="until-found"]) {
+      display: none !important;
+    }
+
+    html {
+      scroll-padding-top: calc(4.5rem + env(safe-area-inset-top, 0px));
+      scroll-padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100dvh;
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--text);
+      background: var(--bg);
+      overflow-wrap: break-word;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: max(2rem, env(safe-area-inset-bottom, 0px));
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+      margin-top: 0;
+      line-height: 1.25;
+    }
+
+    p, li {
+      text-wrap: pretty;
+    }
+
+    :where(button, select, textarea, input:not([type="checkbox"], [type="radio"]), [role="button"], label:has(input[type="checkbox"], input[type="radio"])) {
+      min-block-size: var(--target-size);
+      min-inline-size: var(--target-size);
+      font-family: inherit;
+    }
+
+    /* Prevent iOS Safari zoom on input focus */
+    input[type="text"], textarea, select {
+      font-size: 1rem;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+      padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+      box-shadow: var(--shadow);
+    }
+
+    .header-top {
+      max-inline-size: 62rem;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .app-title {
+      font-size: clamp(1.1rem, 0.95rem + 0.8vw, 1.45rem);
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .score-pill {
+      font-size: 0.875rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Scrollable accessible tablist */
+    .tablist-scroller {
+      max-inline-size: 62rem;
+      margin-inline: auto;
+      display: flex;
+      gap: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      scroll-snap-type: inline proximity;
+    }
+    .tablist-scroller::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tablist-scroller button[role="tab"] {
+      flex: none;
+      scroll-snap-align: start;
+      position: relative;
+      background: transparent;
+      border: 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.65rem 1rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tablist-scroller button[role="tab"][aria-selected="true"] {
+      color: var(--accent);
+    }
+
+    .tablist-scroller button[role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0.5rem 0;
+      border-block-end: 3px solid var(--accent);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .main-container {
+      max-inline-size: 62rem;
+      margin-inline: auto;
+      padding: 1rem max(1rem, env(safe-area-inset-left, 0px)) 2rem max(1rem, env(safe-area-inset-right, 0px));
+    }
+
+    /* Keep tabpanel unstyled so hidden="until-found" never leaves an empty box */
+    .panel-inner {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      box-shadow: var(--shadow);
+      container-type: inline-size;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-ok {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #ffffff;
+    }
+
+    .btn-ghost {
+      background: var(--surface-alt);
+      border-color: transparent;
+    }
+
+    .btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    select, input[type="text"], textarea {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    select {
+      width: auto;
+      max-inline-size: 100%;
+    }
+
+    /* Flashcard */
+    .flashcard {
+      min-block-size: 13rem;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 1.5rem;
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+      border: 2px dashed var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .flashcard .word-main {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 1.1rem + 1.2vw, 1.9rem);
+      font-weight: 700;
+    }
+
+    .flashcard .word-sub {
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .flashcard .word-answer {
+      margin-top: 0.75rem;
+      font-size: clamp(1.15rem, 1rem + 0.7vw, 1.45rem);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Multiple choice options */
+    .mc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+    }
+
+    @container (inline-size > 34rem) {
+      .mc-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .mc-option {
+      text-align: left;
+      justify-content: flex-start;
+      padding: 0.75rem 1rem;
+      font-weight: 500;
+    }
+
+    .mc-option.is-correct {
+      background: var(--ok-soft);
+      border-color: var(--ok);
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .mc-option.is-wrong {
+      background: var(--err-soft);
+      border-color: var(--err);
+      color: var(--err);
+    }
+
+    .feedback {
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .feedback.ok { background: var(--ok-soft); color: var(--ok); }
+    .feedback.err { background: var(--err-soft); color: var(--err); }
+    .feedback.info { background: var(--accent-soft); color: var(--accent); }
+
+    /* Responsive tables per modern-web-guidance */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(460px, 70dvh);
+      container-type: inline-size;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.92rem;
+    }
+
+    caption {
+      text-align: left;
+      font-weight: 700;
+      padding: 0.65rem 0.85rem;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+
+    th, td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    thead th {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: var(--surface);
+      font-weight: 700;
+    }
+
+    @container (width < 520px) {
+      .responsive-stack table,
+      .responsive-stack thead,
+      .responsive-stack tbody,
+      .responsive-stack tr,
+      .responsive-stack th,
+      .responsive-stack td {
+        display: block;
+      }
+      .responsive-stack thead {
+        display: none;
+      }
+      .responsive-stack tr {
+        margin-block-end: 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .responsive-stack tbody th {
+        position: static;
+        background: var(--surface-alt);
+      }
+      .responsive-stack td {
+        border-right: 0;
+      }
+      .responsive-stack td::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+    }
+
+    /* Hinkelstein & Irrläufer styling */
+    .hinkelstein-bins {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @container (inline-size > 34rem) {
+      .hinkelstein-bins {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+
+    .latin-quote {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      background: var(--surface-alt);
+      padding: 0.9rem 1rem;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .solution-letters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .letter-box {
+      width: 2.3rem;
+      height: 2.6rem;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      background: var(--surface-alt);
+    }
+
+    .letter-box.solved {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .progress-track {
+      height: 0.6rem;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--ok);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    details summary {
+      cursor: pointer;
+      font-weight: 700;
+      padding: 0.5rem 0;
+      min-block-size: var(--target-size);
+      display: flex;
+      align-items: center;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-top">
+      <h1 class="app-title">🏛️ Latein Trainer – Lektion 22 &amp; 23</h1>
+      <div class="score-pill" id="global-score">0 / 0 richtig</div>
+    </div>
+    <div class="tablist-scroller" role="tablist" aria-label="Lernbereiche">
+      <button type="button" role="tab" id="tab-vocab" aria-selected="true" tabindex="0">Vokabeltest</button>
+      <button type="button" role="tab" id="tab-grammar" aria-selected="false" tabindex="-1">Grammatik &amp; Übungen</button>
+      <button type="button" role="tab" id="tab-translate" aria-selected="false" tabindex="-1">Übersetzen (23T)</button>
+      <button type="button" role="tab" id="tab-tables" aria-selected="false" tabindex="-1">Formentabellen</button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div id="ios-preview-warning" class="feedback err" style="margin-bottom: 1rem;">
+      ⚠️ <strong>Hinweis für iPad / iPhone:</strong> Diese Datei wurde in einer Vorschau geöffnet, in der JavaScript blockiert ist – deshalb reagieren die Buttons nicht. Öffne die Datei bitte in der kostenlosen App <em>„HTML Viewer Q“</em> oder über einen Safari-Link (z. B. per WLAN oder Netlify Drop).
+    </div>
+    <!-- TAB 1: VOKABELTEST -->
+    <div role="tabpanel" id="panel-vocab" aria-labelledby="tab-vocab" tabindex="0">
+      <div class="panel-inner">
+        <section class="card">
+          <div class="toolbar" style="justify-content: space-between; margin-bottom: 0.75rem;">
+            <div class="toolbar">
+              <label for="vocab-category" class="sr-only">Vokabel-Kategorie</label>
+              <select id="vocab-category">
+                <option value="all">Alle Vokabeln</option>
+                <option value="lektion22">Lektion 22</option>
+                <option value="lektion23">Lektion 23 (Hauptvokabeln)</option>
+                <option value="zusatz">Zusatzvokabeln (15)</option>
+                <option value="wiederholung">Wiederholung (W)</option>
+                <option value="ire-komposita">Komposita zu ire</option>
+                <option value="namen">Eigennamen &amp; Textangaben</option>
+              </select>
+              <button type="button" class="btn" id="btn-direction" aria-pressed="false">Latein → Deutsch</button>
+            </div>
+            <div class="toolbar">
+              <button type="button" class="btn" id="mode-flashcard" aria-pressed="true">Karteikarten</button>
+              <button type="button" class="btn" id="mode-mc" aria-pressed="false">Multiple Choice</button>
+              <button type="button" class="btn" id="mode-write" aria-pressed="false">Schreibtest</button>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;">
+            <span class="tag" id="vocab-counter">Karte 1 / 1</span>
+            <span class="tag" id="vocab-cat-badge">Lektion 23</span>
+          </div>
+
+          <!-- Flashcard Mode -->
+          <div id="vocab-flashcard-view">
+            <div class="flashcard" id="flashcard-box" role="button" tabindex="0" aria-label="Karteikarte umdrehen">
+              <div>
+                <div class="word-main" id="fc-front">–</div>
+                <div class="word-sub" id="fc-hint">Tippen zum Aufdecken</div>
+                <div class="word-answer" id="fc-back" hidden>–</div>
+              </div>
+            </div>
+            <div class="toolbar" style="margin-top: 0.85rem; justify-content: space-between;">
+              <button type="button" class="btn btn-ghost" id="fc-prev">← Zurück</button>
+              <div class="toolbar">
+                <button type="button" class="btn" id="fc-again">Noch üben</button>
+                <button type="button" class="btn btn-ok" id="fc-known">Gewusst ✓</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Multiple Choice Mode -->
+          <div id="vocab-mc-view" hidden>
+            <div class="latin-quote" id="mc-question" style="margin-bottom: 0.85rem;">–</div>
+            <div class="mc-grid" id="mc-options"></div>
+            <div id="mc-feedback" class="feedback" hidden style="margin-top: 0.75rem;"></div>
+            <div class="toolbar" style="margin-top: 0.85rem; justify-content: flex-end;">
+              <button type="button" class="btn btn-primary" id="mc-next">Nächste Vokabel →</button>
+            </div>
+          </div>
+
+          <!-- Write Mode -->
+          <div id="vocab-write-view" hidden>
+            <div class="latin-quote" id="wr-question" style="margin-bottom: 0.85rem;">–</div>
+            <form id="wr-form" class="panel-inner" style="gap: 0.65rem;">
+              <label for="wr-input" class="sr-only">Antwort eingeben</label>
+              <input type="text" id="wr-input" placeholder="Antwort eingeben (ohne Längenstriche möglich)..." autocomplete="off" autocapitalize="none" spellcheck="false">
+              <div class="toolbar" style="justify-content: space-between;">
+                <button type="submit" class="btn btn-primary">Prüfen</button>
+                <button type="button" class="btn btn-ghost" id="wr-next">Nächste Vokabel →</button>
+              </div>
+            </form>
+            <div id="wr-feedback" class="feedback" hidden style="margin-top: 0.75rem;"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 2: GRAMMATIK & ÜBUNGEN -->
+    <div role="tabpanel" id="panel-grammar" aria-labelledby="tab-grammar" hidden="until-found">
+      <div class="panel-inner">
+        <!-- Grammar Sub-Navigation -->
+        <section class="card">
+          <div class="toolbar">
+            <button type="button" class="btn" data-gview="rules" aria-pressed="true">📖 Merkblätter</button>
+            <button type="button" class="btn" data-gview="hinkelstein" aria-pressed="false">🪨 Hinkelstein-Futur (31 Verben)</button>
+            <button type="button" class="btn" data-gview="irrlaeufer" aria-pressed="false">🔍 Irrläufer-Rätsel (Ab 01)</button>
+            <button type="button" class="btn" data-gview="plq" aria-pressed="false">⏳ Plusquamperfekt &amp; Formen</button>
+          </div>
+        </section>
+
+        <!-- Subview: Rules -->
+        <div id="gview-rules" class="panel-inner">
+          <section class="card">
+            <h2>1. Das Futur I (Zukunft)</h2>
+            <p>Das Futur bezeichnet einen Vorgang, der sich erst in der Zukunft ereignen wird. Die Formen werden vom <strong>Präsensstamm</strong> abgeleitet.</p>
+            <ul>
+              <li><strong>a- und e-Konjugation (<code>amāre</code>, <code>monēre</code>):</strong> Tempuszeichen <strong>-bo, -bi-, -bu-</strong><br>
+                Aktiv: <code>amā-b-ō, amā-bi-s, amā-bi-t, amā-bi-mus, amā-bi-tis, amā-bu-nt</code><br>
+                Passiv: <code>amā-b-or, amā-be-ris, amā-bi-tur, amā-bi-mur, amā-bi-minī, amā-bu-ntur</code></li>
+              <li><strong>konsonantische, i- und gemischte Konjugation (<code>regere</code>, <code>audīre</code>, <code>capere</code>):</strong><br>
+                Merkspruch: <strong>„1× a, 5× e“ (am-eeeee-rika / K-am-eeeee-l)</strong><br>
+                Aktiv: <code>reg-a-m, reg-ē-s, reg-e-t, reg-ē-mus, reg-ē-tis, reg-e-nt</code> (ebenso <code>audi-a-m</code>, <code>capi-a-m</code>)<br>
+                Passiv: <code>reg-a-r, reg-ē-ris, reg-ē-tur, reg-ē-mur, reg-ē-minī, reg-e-ntur</code></li>
+              <li><strong>Wichtige unregelmäßige Futurformen:</strong><br>
+                <code>esse</code> → <strong>erō, eris, erit, erimus, eritis, erunt</strong><br>
+                <code>posse</code> → <strong>poterō, poteris, poterit...</strong><br>
+                <code>īre</code> → <strong>ībō, ībis, ībit, ībimus, ībitis, ībunt</strong><br>
+                <code>velle</code> → <strong>volam, volēs, volet...</strong></li>
+            </ul>
+            <p class="feedback info">💡 <em>Verwendung:</em> „Postea patrem videbo.“ = Nachher werde ich meinen Vater sehen. (Bei Zeitangaben wie „nachher/morgen“ im Deutschen oft auch Präsens: „Nachher sehe ich meinen Vater.“)</p>
+          </section>
+
+          <section class="card">
+            <h2>2. Das Plusquamperfekt (Lektion 22)</h2>
+            <p>Das Plusquamperfekt beschreibt einen Vorgang in der <strong>Vorvergangenheit</strong>, der zeitlich vor einem anderen (abgeschlossenen) Vorgang der Vergangenheit liegt (<em>ich hatte gerufen / ich war gewesen</em>).</p>
+            <p><strong>Bildung bei allen Verben:</strong> <strong>Perfektstamm</strong> + Kennzeichen <strong>-era-</strong> + Endungen <strong>-m, -s, -t, -mus, -tis, -nt</strong></p>
+            <ul>
+              <li><code>vocāre</code> → <code>vocāv-era-m</code> (ich hatte gerufen)</li>
+              <li><code>monēre</code> → <code>monu-era-m</code> (ich hatte ermahnt)</li>
+              <li><code>manēre</code> → <code>māns-era-m</code> (ich war geblieben)</li>
+              <li><code>dēfendere</code> → <code>dēfend-era-m</code> (ich hatte verteidigt)</li>
+              <li><code>currere</code> → <code>cucurr-era-m</code> (ich war gelaufen)</li>
+              <li><code>venīre</code> → <code>vēn-era-m</code> (ich war gekommen)</li>
+              <li><code>esse</code> → <code>fu-era-m</code> (ich war gewesen)</li>
+            </ul>
+            <h3>Arten der Perfektbildung</h3>
+            <ul>
+              <li><strong>-v-Perfekt:</strong> <code>vocāre → vocāvī</code></li>
+              <li><strong>-u-Perfekt:</strong> <code>tacēre → tacuī</code></li>
+              <li><strong>-s-Perfekt:</strong> <code>manēre → mānsī</code>, <code>dūcere → dūxī</code></li>
+              <li><strong>Reduplikation:</strong> <code>currere → cucurrī</code></li>
+              <li><strong>Dehnung:</strong> <code>vidēre → vīdī</code></li>
+              <li><strong>ohne Stammveränderung:</strong> <code>dēfendere → dēfendī</code></li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- Subview: Hinkelstein Futur -->
+        <div id="gview-hinkelstein" class="panel-inner" hidden>
+          <section class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <h2>🪨 Übungsblatt Futur: Die Hinkelsteine</h2>
+              <span class="tag" id="hk-progress">Verb 1 / 31</span>
+            </div>
+            <p>Bilde von der angegebenen Verbalform die entsprechende Form des <strong>Futurs</strong> (gleiche Person &amp; Numerus) und wähle den richtigen Hinkelstein!</p>
+            <div class="latin-quote" id="hk-word" style="font-size: 1.4rem; font-weight: 700; text-align: center;">vocavit</div>
+            <p id="hk-hint" style="color: var(--text-muted); font-size: 0.9rem; text-align: center; margin: 0.4rem 0 0.8rem;"></p>
+
+            <div class="hinkelstein-bins" style="margin-bottom: 0.85rem;">
+              <button type="button" class="btn hk-bin" data-bin="bo" aria-pressed="false">🪨 b-, bi-, bu-</button>
+              <button type="button" class="btn hk-bin" data-bin="ae" aria-pressed="false">🪨 a-, e-</button>
+              <button type="button" class="btn hk-bin" data-bin="esse" aria-pressed="false">⚡ Sonderform (esse)</button>
+            </div>
+
+            <form id="hk-form" class="panel-inner" style="gap: 0.65rem;">
+              <label for="hk-input" class="sr-only">Futurform eingeben</label>
+              <input type="text" id="hk-input" placeholder="Futurform eingeben (z. B. vocabit)..." autocomplete="off" autocapitalize="none" spellcheck="false">
+              <div class="toolbar" style="justify-content: space-between;">
+                <button type="submit" class="btn btn-primary">Prüfen</button>
+                <div class="toolbar">
+                  <button type="button" class="btn btn-ghost" id="hk-prev">← Zurück</button>
+                  <button type="button" class="btn btn-ghost" id="hk-next">Weiter →</button>
+                </div>
+              </div>
+            </form>
+            <div id="hk-feedback" class="feedback" hidden style="margin-top: 0.75rem;"></div>
+          </section>
+        </div>
+
+        <!-- Subview: Irrläufer -->
+        <div id="gview-irrlaeufer" class="panel-inner" hidden>
+          <section class="card">
+            <h2>🔍 Finde den Irrläufer! (Lösungswort)</h2>
+            <p>In jeder Zeile passt <strong>eine</strong> Form nicht zu den anderen drei (z. B. als einzige Futurform oder einzige Nicht-Futurform). Tippe den Irrläufer an, um den Lösungsbuchstaben zu sammeln!</p>
+            <div style="margin-bottom: 1rem;">
+              <strong>Lösung (Reihenfolge 2 – 5 – 8 – 3 – 1 – 6 – 4 – 7):</strong>
+              <div class="solution-letters" id="irr-solution"></div>
+            </div>
+            <div id="irr-rows" class="panel-inner" style="gap: 0.75rem;"></div>
+          </section>
+        </div>
+
+        <!-- Subview: Plusquamperfekt & Formen -->
+        <div id="gview-plq" class="panel-inner" hidden>
+          <section class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+              <h2>⏳ Plusquamperfekt, <em>ire</em> &amp; <em>esse</em> Trainer</h2>
+              <span class="tag" id="plq-counter">Aufgabe 1 / 16</span>
+            </div>
+            <div class="latin-quote" id="plq-prompt" style="margin: 0.85rem 0;">–</div>
+            <div class="mc-grid" id="plq-options"></div>
+            <div id="plq-feedback" class="feedback" hidden style="margin-top: 0.75rem;"></div>
+            <div class="toolbar" style="margin-top: 0.85rem; justify-content: flex-end;">
+              <button type="button" class="btn btn-primary" id="plq-next">Nächste Aufgabe →</button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: ÜBERSETZEN (LEKTIONSTEXT 23T) -->
+    <div role="tabpanel" id="panel-translate" aria-labelledby="tab-translate" hidden="until-found">
+      <div class="panel-inner">
+        <section class="card">
+          <h2>📜 23T: Wer deutet den Willen der Götter?</h2>
+          <p><em>Einleitung:</em> Die Perser beherrschten vom Orient aus ein riesiges Reich. Weil sich griechische Städte in Kleinasien ihm nicht fügten, wollte der Perserkönig ganz Griechenland unterwerfen. Die Stadt Athen beschloss, das Orakel von Delphi zu befragen.</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.4rem;">
+            <span class="tag" id="tr-counter">Abschnitt 1 / 10</span>
+            <span class="tag" id="tr-done-count">0 / 10 geübt</span>
+          </div>
+          <div class="progress-track" style="margin-bottom: 1rem;">
+            <div class="progress-fill" id="tr-progress-fill"></div>
+          </div>
+
+          <div class="latin-quote" id="tr-latin" style="margin-bottom: 0.85rem;"></div>
+
+          <details style="margin-bottom: 0.75rem;">
+            <summary>💡 Vokabel- &amp; Grammatikhilfen anzeigen</summary>
+            <div id="tr-hints" style="padding: 0.6rem 0.85rem; background: var(--surface-alt); border-radius: 10px; font-size: 0.92rem;"></div>
+          </details>
+
+          <label for="tr-input" style="font-weight: 600; display: block; margin-bottom: 0.35rem;">Deine Übersetzung:</label>
+          <textarea id="tr-input" rows="3" placeholder="Schreibe hier deine deutsche Übersetzung..."></textarea>
+
+          <div class="toolbar" style="margin-top: 0.75rem; justify-content: space-between;">
+            <div class="toolbar">
+              <button type="button" class="btn btn-primary" id="tr-check">Musterlösung zeigen</button>
+              <button type="button" class="btn btn-ok" id="tr-mark-done">Als geübt markieren ✓</button>
+            </div>
+            <div class="toolbar">
+              <button type="button" class="btn btn-ghost" id="tr-prev">← Zurück</button>
+              <button type="button" class="btn btn-ghost" id="tr-next">Weiter →</button>
+            </div>
+          </div>
+
+          <div id="tr-solution" class="feedback info" hidden style="margin-top: 0.85rem;"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- TAB 4: FORMENTABELLEN -->
+    <div role="tabpanel" id="panel-tables" aria-labelledby="tab-tables" hidden="until-found">
+      <div class="panel-inner">
+        <section class="card">
+          <h2>Formentabelle: <em>esse, sum, fuī</em> – sein</h2>
+          <div class="table-wrapper responsive-stack" tabindex="0" role="region" aria-labelledby="cap-esse">
+            <table>
+              <caption id="cap-esse">Konjugation von esse (Indikativ &amp; Imperativ)</caption>
+              <thead>
+                <tr>
+                  <th>Tempus</th>
+                  <th>1. Sg.</th>
+                  <th>2. Sg.</th>
+                  <th>3. Sg.</th>
+                  <th>1. Pl.</th>
+                  <th>2. Pl.</th>
+                  <th>3. Pl.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Präsens</th>
+                  <td data-label="1. Sg.">sum (ich bin)</td>
+                  <td data-label="2. Sg.">es (du bist)</td>
+                  <td data-label="3. Sg.">est (er/sie/es ist)</td>
+                  <td data-label="1. Pl.">sumus (wir sind)</td>
+                  <td data-label="2. Pl.">estis (ihr seid)</td>
+                  <td data-label="3. Pl.">sunt (sie sind)</td>
+                </tr>
+                <tr>
+                  <th>Imperfekt</th>
+                  <td data-label="1. Sg.">eram (ich war)</td>
+                  <td data-label="2. Sg.">erās</td>
+                  <td data-label="3. Sg.">erat</td>
+                  <td data-label="1. Pl.">erāmus</td>
+                  <td data-label="2. Pl.">erātis</td>
+                  <td data-label="3. Pl.">erant</td>
+                </tr>
+                <tr>
+                  <th>Futur I</th>
+                  <td data-label="1. Sg.">erō (ich werde sein)</td>
+                  <td data-label="2. Sg.">eris</td>
+                  <td data-label="3. Sg.">erit</td>
+                  <td data-label="1. Pl.">erimus</td>
+                  <td data-label="2. Pl.">eritis</td>
+                  <td data-label="3. Pl.">erunt</td>
+                </tr>
+                <tr>
+                  <th>Perfekt</th>
+                  <td data-label="1. Sg.">fuī (ich bin gewesen)</td>
+                  <td data-label="2. Sg.">fuistī</td>
+                  <td data-label="3. Sg.">fuit</td>
+                  <td data-label="1. Pl.">fuimus</td>
+                  <td data-label="2. Pl.">fuistis</td>
+                  <td data-label="3. Pl.">fuērunt</td>
+                </tr>
+                <tr>
+                  <th>Plusquamperfekt</th>
+                  <td data-label="1. Sg.">fueram (ich war gewesen)</td>
+                  <td data-label="2. Sg.">fuerās</td>
+                  <td data-label="3. Sg.">fuerat</td>
+                  <td data-label="1. Pl.">fuerāmus</td>
+                  <td data-label="2. Pl.">fuerātis</td>
+                  <td data-label="3. Pl.">fuerant</td>
+                </tr>
+                <tr>
+                  <th>Imperativ</th>
+                  <td data-label="Singular">es (sei!)</td>
+                  <td data-label="Plural">este (seid!)</td>
+                  <td data-label="–">–</td>
+                  <td data-label="–">–</td>
+                  <td data-label="–">–</td>
+                  <td data-label="–">–</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Formentabelle: <em>īre, eō, iī</em> – gehen (+ Komposita)</h2>
+          <div class="table-wrapper responsive-stack" tabindex="0" role="region" aria-labelledby="cap-ire">
+            <table>
+              <caption id="cap-ire">Konjugation von īre</caption>
+              <thead>
+                <tr>
+                  <th>Tempus</th>
+                  <th>1. Sg.</th>
+                  <th>2. Sg.</th>
+                  <th>3. Sg.</th>
+                  <th>1. Pl.</th>
+                  <th>2. Pl.</th>
+                  <th>3. Pl.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>Präsens</th>
+                  <td data-label="1. Sg.">eō</td>
+                  <td data-label="2. Sg.">īs</td>
+                  <td data-label="3. Sg.">it</td>
+                  <td data-label="1. Pl.">īmus</td>
+                  <td data-label="2. Pl.">ītis</td>
+                  <td data-label="3. Pl.">eunt</td>
+                </tr>
+                <tr>
+                  <th>Imperfekt</th>
+                  <td data-label="1. Sg.">ībam</td>
+                  <td data-label="2. Sg.">ībās</td>
+                  <td data-label="3. Sg.">ībat</td>
+                  <td data-label="1. Pl.">ībāmus</td>
+                  <td data-label="2. Pl.">ībātis</td>
+                  <td data-label="3. Pl.">ībant</td>
+                </tr>
+                <tr>
+                  <th>Futur I</th>
+                  <td data-label="1. Sg.">ībō</td>
+                  <td data-label="2. Sg.">ībis</td>
+                  <td data-label="3. Sg.">ībit</td>
+                  <td data-label="1. Pl.">ībimus</td>
+                  <td data-label="2. Pl.">ībitis</td>
+                  <td data-label="3. Pl.">ībunt</td>
+                </tr>
+                <tr>
+                  <th>Perfekt</th>
+                  <td data-label="1. Sg.">iī</td>
+                  <td data-label="2. Sg.">iistī / īstī</td>
+                  <td data-label="3. Sg.">iit</td>
+                  <td data-label="1. Pl.">iimus</td>
+                  <td data-label="2. Pl.">iistis / īstis</td>
+                  <td data-label="3. Pl.">iērunt</td>
+                </tr>
+                <tr>
+                  <th>Plusquamperfekt</th>
+                  <td data-label="1. Sg.">ieram</td>
+                  <td data-label="2. Sg.">ierās</td>
+                  <td data-label="3. Sg.">ierat</td>
+                  <td data-label="1. Pl.">ierāmus</td>
+                  <td data-label="2. Pl.">ierātis</td>
+                  <td data-label="3. Pl.">ierant</td>
+                </tr>
+                <tr>
+                  <th>Imperativ</th>
+                  <td data-label="Singular">ī (geh!)</td>
+                  <td data-label="Plural">īte (geht!)</td>
+                  <td data-label="–">–</td>
+                  <td data-label="–">–</td>
+                  <td data-label="–">–</td>
+                  <td data-label="–">–</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // ===================== DATA =====================
+    const VOCAB = [
+      // Lektion 22 (Voc_05.jpg)
+      { la: "gerere, gerō, gessī", de: "ausführen, führen, tragen", cat: "lektion22" },
+      { la: "vestis, vestis f", de: "Kleid, Kleidung", cat: "lektion22" },
+      { la: "accēdere, accēdō, accessī", de: "herbeikommen, hinzukommen", cat: "lektion22" },
+      { la: "terrēre, terreō, terruī", de: "erschrecken", cat: "lektion22" },
+      { la: "cōnsilium", de: "Beratung, Beschluss, Plan, Rat", cat: "lektion22" },
+      { la: "properāre, properō", de: "eilen, sich beeilen", cat: "lektion22" },
+      { la: "libēns, libentis", de: "gern", cat: "lektion22" },
+      { la: "dōnāre, dōnō", de: "schenken, beschenken", cat: "lektion22" },
+      { la: "locus", de: "Ort, Platz, Stelle", cat: "lektion22" },
+      { la: "tam (Adv.)", de: "so", cat: "lektion22" },
+      { la: "sē gerere", de: "sich verhalten", cat: "lektion22" },
+      { la: "fātum", de: "Schicksal, Götterspruch", cat: "lektion22" },
+      { la: "iūcundus, a, um", de: "angenehm, erfreulich", cat: "lektion22" },
+      { la: "posterī, posterōrum m Pl.", de: "die Nachkommen", cat: "lektion22" },
+      { la: "illīc (Adv.)", de: "dort", cat: "lektion22" },
+      { la: "pius, a, um", de: "fromm, gerecht, pflichtbewusst", cat: "lektion22" },
+      { la: "fuga", de: "Flucht", cat: "lektion22" },
+      { la: "regiō, regiōnis f", de: "Gebiet, Gegend, Richtung", cat: "lektion22" },
+      { la: "lītus, lītoris n", de: "Küste, Strand", cat: "lektion22" },
+      { la: "iubēre, iubeō, iussī (m. Akk.)", de: "anordnen, befehlen", cat: "lektion22" },
+      { la: "flectere, flectō, flexī", de: "biegen, (hin)lenken, umstimmen", cat: "lektion22" },
+      { la: "temptāre, temptō", de: "angreifen; versuchen, prüfen", cat: "lektion22" },
+      { la: "turpis, e", de: "(sittlich) schlecht, hässlich, schändlich", cat: "lektion22" },
+      { la: "crūdēlis, e", de: "grausam", cat: "lektion22" },
+      { la: "dolus", de: "List, Täuschung", cat: "lektion22" },
+      { la: "trīstis, e", de: "traurig, unfreundlich", cat: "lektion22" },
+      { la: "adicere, adiciō, adiēcī", de: "hinzufügen", cat: "lektion22" },
+      { la: "nimis (Adv.)", de: "(all)zu, (all)zu sehr", cat: "lektion22" },
+      { la: "crēdere, crēdō, crēdidī", de: "anvertrauen, glauben", cat: "lektion22" },
+      { la: "gravis, e", de: "schwer", cat: "lektion22" },
+      { la: "prōmittere, prōmittō, prōmīsī", de: "versprechen", cat: "lektion22" },
+      { la: "sponte meā (tuā, suā)", de: "freiwillig, aus eigener Kraft, von selbst", cat: "lektion22" },
+      { la: "dēsinere, dēsinō, dēsiī", de: "aufhören", cat: "lektion22" },
+      { la: "Aenēās, Aenēae m", de: "Äneas (trojanischer Held)", cat: "lektion22" },
+      { la: "Anchīsēs, Anchīsae m", de: "Anchises (Vater des Äneas)", cat: "lektion22" },
+      { la: "Ascanius", de: "Askanius (Sohn des Äneas)", cat: "lektion22" },
+      { la: "Mercurius", de: "Merkur (Götterbote)", cat: "lektion22" },
+      { la: "Pūnicus, a, um", de: "phönizisch, punisch", cat: "lektion22" },
+
+      // 15 Zusatzvokabeln
+      { la: "facere, faciō, fēcī", de: "machen, tun", cat: "zusatz" },
+      { la: "fugere, fugiō, fūgī", de: "fliehen (vor), meiden", cat: "zusatz" },
+      { la: "petere, petō, petīvī", de: "erbitten, verlangen; aufsuchen; angreifen", cat: "zusatz" },
+      { la: "relinquere, relinquō, relīquī", de: "zurücklassen, verlassen", cat: "zusatz" },
+      { la: "monēre, moneō, monuī", de: "ermahnen, warnen", cat: "zusatz" },
+      { la: "manēre, maneō, mānsī", de: "bleiben, erwarten", cat: "zusatz" },
+      { la: "mittere, mittō, mīsī", de: "schicken, (los)lassen, werfen", cat: "zusatz" },
+      { la: "ad (+ Akk.)", de: "zu, an, bei", cat: "zusatz" },
+      { la: "ab / ā (+ Abl.)", de: "von, seit", cat: "zusatz" },
+      { la: "an", de: "oder, etwa", cat: "zusatz" },
+      { la: "cōnsulere, cōnsulō, cōnsuluī", de: "um Rat fragen, befragen; (+ Dat.) sorgen für", cat: "zusatz" },
+      { la: "cōnfirmāre, cōnfirmō", de: "bekräftigen, ermutigen, stärken", cat: "zusatz" },
+      { la: "parāre, parō, parāvī", de: "vorbereiten, bereiten, erwerben", cat: "zusatz" },
+      { la: "perīre, pereō, periī", de: "zugrunde gehen, umkommen", cat: "zusatz" },
+      { la: "dēbēre, dēbeō, dēbuī", de: "müssen, schulden", cat: "zusatz" },
+
+      // Wiederholung (W)
+      { la: "capere", de: "fassen, nehmen; erobern", cat: "wiederholung" },
+      { la: "superāre", de: "besiegen, übertreffen", cat: "wiederholung" },
+      { la: "fugere", de: "fliehen (vor), meiden", cat: "wiederholung" },
+      { la: "dēfendere", de: "verteidigen, abwehren, schützen", cat: "wiederholung" },
+      { la: "nāvis", de: "Schiff", cat: "wiederholung" },
+      { la: "classis", de: "Flotte, Abteilung", cat: "wiederholung" },
+      { la: "vincere", de: "(be)siegen, übertreffen", cat: "wiederholung" },
+      { la: "armātus", de: "bewaffnet", cat: "wiederholung" },
+      { la: "complēre", de: "anfüllen, erfüllen", cat: "wiederholung" },
+      { la: "proelium", de: "Kampf, Schlacht", cat: "wiederholung" },
+
+      // Lektion 23 Hauptvokabeln
+      { la: "lēgātiō, lēgātiōnis f", de: "Gesandtschaft", cat: "lektion23" },
+      { la: "lēgātus", de: "Gesandter, Bevollmächtigter", cat: "lektion23" },
+      { la: "sacerdōs, sacerdōtis m/f", de: "Priester(in)", cat: "lektion23" },
+      { la: "cīvitās, cīvitātis f", de: "Bürgerrecht; Gemeinde, Staat", cat: "lektion23" },
+      { la: "quandō?", de: "wann?", cat: "lektion23" },
+      { la: "tandem", de: "endlich; (im Fragesatz) denn eigentlich", cat: "lektion23" },
+      { la: "superbia", de: "Stolz, Überheblichkeit", cat: "lektion23" },
+      { la: "facere fīnem (m. Gen.)", de: "beenden, aufhören (mit)", cat: "lektion23" },
+      { la: "sortem dare", de: "einen Orakelspruch geben", cat: "lektion23" },
+      { la: "supplicium", de: "flehentliches Bitten; Strafe, Hinrichtung", cat: "lektion23" },
+      { la: "ōrāculum", de: "Orakel, Götterspruch, Orakelstätte", cat: "lektion23" },
+      { la: "aliter (Adv.)", de: "anders, sonst", cat: "lektion23" },
+      { la: "exīre, exeō, exiī", de: "herausgehen", cat: "lektion23" },
+      { la: "redīre, redeō, rediī", de: "zurückgehen, zurückkehren", cat: "lektion23" },
+      { la: "anteā (Adv.)", de: "vorher, früher", cat: "lektion23" },
+      { la: "aedificāre, aedificō", de: "bauen", cat: "lektion23" },
+      { la: "cūra", de: "Sorge, Pflege", cat: "lektion23" },
+      { la: "intellegere, intellegō, intellēxī", de: "(be)merken, verstehen", cat: "lektion23" },
+      { la: "ac (~ atque)", de: "und, und auch", cat: "lektion23" },
+      { la: "glōria", de: "Ehre, Ruhm", cat: "lektion23" },
+      { la: "cōnfirmāre, cōnfirmō", de: "bekräftigen, ermutigen, stärken", cat: "lektion23" },
+      { la: "statuere, statuō, statuī", de: "aufstellen, beschließen, festsetzen", cat: "lektion23" },
+      { la: "prōspicere, prōspiciō, prōspexī", de: "schauen auf, sehen, vorhersehen", cat: "lektion23" },
+
+      // Komposita zu ire
+      { la: "abīre", de: "weggehen", cat: "ire-komposita" },
+      { la: "adīre", de: "herangehen", cat: "ire-komposita" },
+      { la: "circumīre", de: "herumgehen; umgehen", cat: "ire-komposita" },
+      { la: "inīre", de: "hineingehen", cat: "ire-komposita" },
+      { la: "perīre", de: "zugrunde gehen", cat: "ire-komposita" },
+      { la: "praeterīre", de: "vorübergehen", cat: "ire-komposita" },
+      { la: "trānsīre", de: "hinübergehen; überqueren", cat: "ire-komposita" },
+
+      // Eigennamen & Textangaben
+      { la: "Delphī, Delphōrum m Pl.", de: "Delphi (Orakelstätte des Apollo)", cat: "namen" },
+      { la: "Delphōs", de: "nach Delphi", cat: "namen" },
+      { la: "Apollō, Apollinis m", de: "Apollo (Gott des Lichtes und der Weissagung)", cat: "namen" },
+      { la: "Pythia", de: "Pythia (Priesterin in Delphi)", cat: "namen" },
+      { la: "Mārs, Mārtis m", de: "Mars (Gott des Krieges)", cat: "namen" },
+      { la: "Themistoclēs, is m", de: "Themistokles (athenischer Staatsmann und Feldherr)", cat: "namen" },
+      { la: "Athēniēnsis, is m", de: "Athener, Einwohner von Athen", cat: "namen" },
+      { la: "Persae m", de: "die Perser", cat: "namen" },
+      { la: "quōmodo?", de: "wie?", cat: "namen" },
+      { la: "ligneus", de: "hölzern, aus Holz", cat: "namen" },
+      { la: "cōnscendere", de: "besteigen", cat: "namen" }
+    ];
+
+    // 31 Verben aus Ab_02_unbenutzt.jpg
+    const HINKELSTEIN_VERBS = [
+      { given: "vocavit", inf: "vocāre (a-Konj.)", bin: "bo", future: "vocabit" },
+      { given: "rapimus", inf: "rapere (gem. Konj.)", bin: "ae", future: "rapiemus" },
+      { given: "apparuit", inf: "appārēre (e-Konj.)", bin: "bo", future: "apparebit" },
+      { given: "regnamus", inf: "rēgnāre (a-Konj.)", bin: "bo", future: "regnabimus" },
+      { given: "temperavistis", inf: "temperāre (a-Konj.)", bin: "bo", future: "temperabitis" },
+      { given: "sunt", inf: "esse (Hilfsverb)", bin: "esse", future: "erunt" },
+      { given: "superas", inf: "superāre (a-Konj.)", bin: "bo", future: "superabis" },
+      { given: "cepimus", inf: "capere (gem. Konj.)", bin: "ae", future: "capiemus" },
+      { given: "crescis", inf: "crēscere (kons. Konj.)", bin: "ae", future: "cresces" },
+      { given: "abducitis", inf: "abdūcere (kons. Konj.)", bin: "ae", future: "abducetis" },
+      { given: "intellexerunt", inf: "intellegere (kons. Konj.)", bin: "ae", future: "intellegent" },
+      { given: "surrexisti", inf: "surgere (kons. Konj.)", bin: "ae", future: "surges" },
+      { given: "relinquit", inf: "relinquere (kons. Konj.)", bin: "ae", future: "relinquet" },
+      { given: "vocaverat", inf: "vocāre (a-Konj.)", bin: "bo", future: "vocabit" },
+      { given: "nuntias", inf: "nūntiāre (a-Konj.)", bin: "bo", future: "nuntiabis" },
+      { given: "monent", inf: "monēre (e-Konj.)", bin: "bo", future: "monebunt" },
+      { given: "placemus", inf: "placēre (e-Konj.)", bin: "bo", future: "placebimus" },
+      { given: "cessi", inf: "cēdere (kons. Konj.)", bin: "ae", future: "cedam" },
+      { given: "cucurrit", inf: "currere (kons. Konj.)", bin: "ae", future: "curret" },
+      { given: "misisti", inf: "mittere (kons. Konj.)", bin: "ae", future: "mittes" },
+      { given: "risimus", inf: "rīdēre (e-Konj.)", bin: "bo", future: "ridebimus" },
+      { given: "fleverunt", inf: "flēre (e-Konj.)", bin: "bo", future: "flebunt" },
+      { given: "fallitis", inf: "fallere (kons. Konj.)", bin: "ae", future: "falletis" },
+      { given: "tangebamus", inf: "tangere (kons. Konj.)", bin: "ae", future: "tangemus" },
+      { given: "fuisti", inf: "esse (Hilfsverb)", bin: "esse", future: "eris" },
+      { given: "mansit", inf: "manēre (e-Konj.)", bin: "bo", future: "manebit" },
+      { given: "dico", inf: "dīcere (kons. Konj.)", bin: "ae", future: "dicam" },
+      { given: "rexerunt", inf: "regere (kons. Konj.)", bin: "ae", future: "regent" },
+      { given: "sentiebant", inf: "sentīre (i-Konj.)", bin: "ae", future: "sentient" },
+      { given: "iubebas", inf: "iubēre (e-Konj.)", bin: "bo", future: "iubebis" },
+      { given: "cognovistis", inf: "cognōscere (kons. Konj.)", bin: "ae", future: "cognoscetis" }
+    ];
+
+    // Ab_01.pdf: Welche Lösung stimmt? Finde den Irrläufer -> ORACULUM
+    const IRRLAEUFER_ROWS = [
+      { num: 1, items: [{ w: "confirmabunt", l: "R" }, { w: "erunt", l: "V" }, { w: "surgunt", l: "U" }, { w: "intellegent", l: "T" }], answer: "U", reason: "surgunt ist Präsens (die anderen sind Futur)." },
+      { num: 2, items: [{ w: "exitis", l: "P" }, { w: "statuitis", l: "Q" }, { w: "flectetis", l: "O" }, { w: "monetis", l: "S" }], answer: "O", reason: "flectetis ist als einzige Form Futur (die anderen sind Präsens)." },
+      { num: 3, items: [{ w: "adiciebam", l: "B" }, { w: "donabam", l: "D" }, { w: "deserebam", l: "E" }, { w: "intellegam", l: "C" }], answer: "C", reason: "intellegam ist Futur (die anderen sind Imperfekt)." },
+      { num: 4, items: [{ w: "redii", l: "V" }, { w: "insto", l: "T" }, { w: "fallebam", l: "X" }, { w: "iussisti", l: "U" }], answer: "U", reason: "Der gesuchte Lösungsbuchstabe für Position 7 des Lösungsworts ORACULUM ist U (iussisti)." },
+      { num: 5, items: [{ w: "rexit", l: "M" }, { w: "credidit", l: "N" }, { w: "donavit", l: "P" }, { w: "monet", l: "R" }], answer: "R", reason: "monet ist Präsens (die anderen sind Perfekt)." },
+      { num: 6, items: [{ w: "erimus", l: "L" }, { w: "quaerimus", l: "M" }, { w: "deserimus", l: "N" }, { w: "reperimus", l: "O" }], answer: "L", reason: "erimus ist Futur (die anderen sind Präsens)." },
+      { num: 7, items: [{ w: "adibunt", l: "F" }, { w: "eripient", l: "G" }, { w: "promittebant", l: "M" }, { w: "excedent", l: "L" }], answer: "M", reason: "promittebant ist Imperfekt (die anderen sind Futur)." },
+      { num: 8, items: [{ w: "senties", l: "E" }, { w: "comites", l: "A" }, { w: "abduces", l: "I" }, { w: "cresces", l: "U" }], answer: "A", reason: "comites ist ein Substantiv (die anderen sind Verben im Futur)." }
+    ];
+    const IRRLAEUFER_ORDER = [2, 5, 8, 3, 1, 6, 4, 7];
+
+    // Plusquamperfekt & Formentrainer (ire / esse / Plqpf)
+    const GRAMMAR_DRILLS = [
+      { prompt: "Welche beiden Tempora kann „pervenit“ (ohne Längenstriche) haben?", options: ["Präsens UND Perfekt", "nur Präsens", "nur Perfekt", "Imperfekt und Futur"], correct: 0, explain: "pervenit (3. Sg. Präsens) und pervēnit (3. Sg. Perfekt) sehen ohne Längenstrich gleich aus!" },
+      { prompt: "Wie lautet die 1. Sg. Futur I von „flectere“ (kons. Konj.)?", options: ["flectam", "flectibō", "flectēbam", "flexeram"], correct: 0, explain: "Konsonantische Konjugation bildet Futur I mit 1× a, 5× e: flect-a-m, flect-ē-s..." },
+      { prompt: "Wie lautet die 1. Pl. Futur I von „prōspicere“ (gem. Konj.)?", options: ["prōspiciēmus", "prōspicēmus", "prōspicibimus", "prōspexerāmus"], correct: 0, explain: "Gemischte Konjugation behält das -i- im Futur: prōspici-a-m, prōspici-ē-s, ..., prōspici-ē-mus." },
+      { prompt: "Wie lautet die 3. Pl. Imperfekt von „redīre“?", options: ["redībant", "rediēbant", "redibunt", "rediderant"], correct: 0, explain: "īre-Komposita bilden Imperfekt mit -ībam: redībant (Futur: redībunt, Plqpf: redierant)." },
+      { prompt: "Wie übersetzt man „vocāveram“?", options: ["ich hatte gerufen", "ich rief", "ich werde rufen", "ich habe gerufen"], correct: 0, explain: "Perfektstamm vocāv- + -era- + -m = 1. Sg. Plusquamperfekt." },
+      { prompt: "Welche Form ist 3. Pl. Plusquamperfekt von „esse“?", options: ["fuerant", "erant", "erunt", "fuērunt"], correct: 0, explain: "Perfektstamm fu- + -era- + -nt = fuerant (sie waren gewesen)." },
+      { prompt: "Was bedeutet „cucurrerāmus“?", options: ["wir waren gelaufen", "wir liefen", "wir werden laufen", "wir sind gelaufen"], correct: 0, explain: "currere hat Reduplikationsperfekt cucurrī → cucurrerāmus (Plusquamperfekt)." },
+      { prompt: "Welche Form ist 2. Pl. Futur I von „īre“?", options: ["ībitis", "ītis", "ībātis", "iistis"], correct: 0, explain: "Futur I von īre lautet ībō, ībis, ībit, ībimus, ībitis, ībunt." },
+      { prompt: "Wie lautet der Imperativ Plural von „īre“?", options: ["īte", "ī", "eunt", "este"], correct: 0, explain: "Imperativ īre: Singular ī (geh!), Plural īte (geht!)." },
+      { prompt: "Wie lautet die 3. Pl. Präsens von „īre“?", options: ["eunt", "īunt", "ībunt", "ierunt"], correct: 0, explain: "Präsens von īre: eō, īs, it, īmus, ītis, eunt." },
+      { prompt: "Was bedeutet „redierunt“?", options: ["sie sind zurückgekehrt", "sie werden zurückkehren", "sie kehrten zurück", "sie waren zurückgekehrt"], correct: 0, explain: "redīre (Perfekt rediī) → rediērunt (3. Pl. Perfekt)." },
+      { prompt: "Wie heißt „ihr werdet sein“ auf Latein?", options: ["eritis", "estis", "erātis", "fueritis"], correct: 0, explain: "Futur I von esse: erō, eris, erit, erimus, eritis, erunt." },
+      { prompt: "Welche Perfektbildungsart liegt bei „manēre → mānsī“ vor?", options: ["-s-Perfekt", "-v-Perfekt", "Reduplikation", "Dehnung"], correct: 0, explain: "manēre bildet das Perfekt mit -s-: māns-ī." },
+      { prompt: "Welche Perfektbildungsart liegt bei „dēfendere → dēfendī“ vor?", options: ["ohne Stammveränderung", "-u-Perfekt", "Reduplikation", "-s-Perfekt"], correct: 0, explain: "dēfendere → dēfendī hat keine Stammveränderung." },
+      { prompt: "Was bedeutet „exībimus“?", options: ["wir werden herausgehen", "wir gingen heraus", "wir sind herausgegangen", "wir waren herausgegangen"], correct: 0, explain: "ex- + ībimus (1. Pl. Futur I von exīre)." },
+      { prompt: "Wie übersetzt man „fuerat“?", options: ["er/sie/es war gewesen", "er/sie/es wird sein", "er/sie/es war", "er/sie/es ist gewesen"], correct: 0, explain: "3. Sg. Plusquamperfekt von esse." }
+    ];
+
+    // Lektionstext 23T in 10 Übersetzungsabschnitten
+    const TRANSLATIONS = [
+      {
+        la: "Athenienses legationem Delphos miserunt. Legati, postquam templum Apollinis intraverunt, sacerdotes interrogaverunt:",
+        hints: "Atheniensis, is m = Athener; legatio = Gesandtschaft; Delphos = nach Delphi; postquam = nachdem",
+        de: "Die Athener schickten eine Gesandtschaft nach Delphi. Nachdem die Gesandten den Tempel des Apollo betreten hatten, fragten sie die Priester:"
+      },
+      {
+        la: "„Persae civitatem nostram capere student. Quomodo hostes superabimus? Quando dei tandem Persarum superbiae finem facient?“",
+        hints: "Persae = die Perser; quomodo? = wie?; superabimus (Futur!); quando = wann?; tandem (im Fragesatz) = denn eigentlich; facere finem m. Gen. = beenden",
+        de: "„Die Perser bemühen sich, unseren Staat zu erobern. Wie werden wir die Feinde besiegen? Wann werden die Götter der Überheblichkeit der Perser denn eigentlich ein Ende setzen?“"
+      },
+      {
+        la: "Et Pythia eis sortem dedit: „Fugite ex urbe vestra! Nam hostes urbem et templa capient. Mars crudeliter omnes necabit.“",
+        hints: "sortem dare = einen Orakelspruch geben; fugite = Imperativ Pl.; capient / necabit = Futur I",
+        de: "Und Pythia gab ihnen einen Orakelspruch: „Flieht aus eurer Stadt! Denn die Feinde werden die Stadt und die Tempel einnehmen. Mars wird alle grausam töten.“"
+      },
+      {
+        la: "Legati, qui animo defecerunt, Pythiam iterum adierunt. Tristes orabant: „Audi supplicia nostra! Iterum da nobis oraculum! Aliter e templo numquam exibimus, sed mortem hic exspectabimus.“",
+        hints: "adire = herangehen (adierunt = gingen heran); supplicium = flehentliches Bitten; aliter = sonst; exibimus (Futur von exire!) = wir werden herausgehen",
+        de: "Die Gesandten, die den Mut verloren, gingen erneut zu Pythia. Traurig baten sie: „Höre unser flehentliches Bitten! Gib uns noch einmal ein Orakel! Sonst werden wir niemals aus dem Tempel herausgehen, sondern hier den Tod erwarten.“"
+      },
+      {
+        la: "Tum Pythia: „Iterum oraculum vobis dabo ostendamque sortem vestram: Urbem ab hostibus non defendetis. Sed murum ligneum hostes non superabunt.“ Denique legati domum redierunt.",
+        hints: "dabo / ostendam / defendetis / superabunt = Futur I; ligneus = hölzern, aus Holz; redierunt = Perfekt von redire",
+        de: "Da sagte Pythia: „Noch einmal werde ich euch ein Orakel geben und euer Schicksal zeigen: Ihr werdet die Stadt vor den Feinden nicht verteidigen. Aber eine hölzerne Mauer werden die Feinde nicht überwinden.“ Schließlich kehrten die Gesandten nach Hause zurück."
+      },
+      {
+        la: "Themistocles, vir nobilis, iam antea Athenienses multas naves aedificare atque classem parare iusserat. Ita Athenienses cura Themistoclis classem paraverant.",
+        hints: "antea = vorher; aedificare = bauen; iusserat / paraverant = Plusquamperfekt! (hatte befohlen / hatten vorbereitet); cura = Sorge, Bemühen",
+        de: "Themistokles, ein vornehmer Mann, hatte den Athenern schon vorher befohlen, viele Schiffe zu bauen und eine Flotte vorzubereiten. So hatten die Athener durch die Fürsorge des Themistokles eine Flotte vorbereitet."
+      },
+      {
+        la: "Is vir nunc orationem claram habuit: „Nonne oraculum intellegitis? Apollo nos patriam relinquere et naves conscendere iubet.“",
+        hints: "nonne = etwa nicht?; intellegere = verstehen; conscendere = besteigen",
+        de: "Dieser Mann hielt nun eine berühmte Rede: „Versteht ihr denn das Orakel nicht? Apollo befiehlt uns, die Heimat zu verlassen und die Schiffe zu besteigen.“"
+      },
+      {
+        la: "„Navibus hostem vincemus; auxilio deorum ac virtute vestra patriam ab hostibus liberabitis. Persae Graeciam relinquent. Gloria Athenarum erit ingens.“",
+        hints: "vincemus / liberabitis / relinquent / erit = Futur I; ac = und; gloria = Ruhm",
+        de: "„Mit den Schiffen werden wir den Feind besiegen; mit Hilfe der Götter und durch eure Tapferkeit werdet ihr die Heimat von den Feinden befreien. Die Perser werden Griechenland verlassen. Der Ruhm Athens wird gewaltig sein.“"
+      },
+      {
+        la: "Ita Themistocles animos Atheniensium confirmavit. Qui statim urbem relinquere navesque viris armatis complere statuerunt.",
+        hints: "confirmare = stärken, ermutigen; armatus = bewaffnet; complere = anfüllen; statuere = beschließen",
+        de: "So ermutigte Themistokles die Herzen der Athener. Diese beschlossen sofort, die Stadt zu verlassen und die Schiffe mit bewaffneten Männern zu bemannen."
+      },
+      {
+        la: "In proelio naves celeres Atheniensium magnas naves Persarum cinxerunt. Persarum classis in undis periit, ut Themistocles prospexerat.",
+        hints: "proelium = Kampf, Schlacht; perire (periit) = zugrunde gehen; prospexerat = Plusquamperfekt von prospicere (hatte vorhergesehen)",
+        de: "In der Schlacht umzingelten die schnellen Schiffe der Athener die großen Schiffe der Perser. Die Flotte der Perser ging in den Wellen zugrunde, wie Themistokles vorhergesehen hatte."
+      }
+    ];
+
+    // ===================== STATE & HELPERS =====================
+    const normalize = (str) => str
+      .toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[ā]/g, "a").replace(/[ē]/g, "e").replace(/[ī]/g, "i").replace(/[ō]/g, "o").replace(/[ū]/g, "u")
+      .replace(/[?!.,;()„“"']/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    let scoreOk = 0;
+    let scoreTotal = 0;
+    function recordScore(isCorrect) {
+      scoreTotal++;
+      if (isCorrect) scoreOk++;
+      document.getElementById("global-score").textContent = `${scoreOk} / ${scoreTotal} richtig`;
+    }
+
+    // ===================== TABS (accessible + until-found) =====================
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+
+    function activateTab(selectedTab) {
+      tabs.forEach((tab, idx) => {
+        const isSel = tab === selectedTab;
+        tab.setAttribute("aria-selected", String(isSel));
+        tab.tabIndex = isSel ? 0 : -1;
+        const panel = panels[idx];
+        if (isSel) {
+          panel.removeAttribute("hidden");
+          panel.tabIndex = 0;
+        } else {
+          panel.setAttribute("hidden", "until-found");
+          panel.removeAttribute("tabindex");
+        }
+      });
+      selectedTab.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => activateTab(tab));
+      tab.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") {
+          const next = tabs[(idx + 1) % tabs.length];
+          next.focus();
+          activateTab(next);
+        } else if (e.key === "ArrowLeft") {
+          const prev = tabs[(idx - 1 + tabs.length) % tabs.length];
+          prev.focus();
+          activateTab(prev);
+        }
+      });
+    });
+
+    panels.forEach((panel, idx) => {
+      panel.addEventListener("beforematch", () => activateTab(tabs[idx]));
+    });
+
+    // ===================== VOCABULARY TRAINER =====================
+    let vocabPool = [...VOCAB];
+    let vocabIdx = 0;
+    let vocabMode = "flashcard"; // flashcard | mc | write
+    let laToDe = true;
+
+    const elCat = document.getElementById("vocab-category");
+    const elDir = document.getElementById("btn-direction");
+    const elCounter = document.getElementById("vocab-counter");
+    const elBadge = document.getElementById("vocab-cat-badge");
+
+    function catLabel(cat) {
+      return {
+        lektion22: "Lektion 22",
+        lektion23: "Lektion 23",
+        zusatz: "Zusatzvokabeln",
+        wiederholung: "Wiederholung (W)",
+        "ire-komposita": "Komposita zu ire",
+        namen: "Namen & Text"
+      }[cat] || cat;
+    }
+
+    function refreshPool() {
+      const val = elCat.value;
+      vocabPool = val === "all" ? [...VOCAB] : VOCAB.filter(v => v.cat === val);
+      vocabIdx = 0;
+      renderVocab();
+    }
+
+    function setVocabMode(mode) {
+      vocabMode = mode;
+      document.getElementById("mode-flashcard").setAttribute("aria-pressed", String(mode === "flashcard"));
+      document.getElementById("mode-mc").setAttribute("aria-pressed", String(mode === "mc"));
+      document.getElementById("mode-write").setAttribute("aria-pressed", String(mode === "write"));
+      document.getElementById("vocab-flashcard-view").hidden = mode !== "flashcard";
+      document.getElementById("vocab-mc-view").hidden = mode !== "mc";
+      document.getElementById("vocab-write-view").hidden = mode !== "write";
+      renderVocab();
+    }
+
+    function renderVocab() {
+      const item = vocabPool[vocabIdx];
+      elCounter.textContent = `Karte ${vocabIdx + 1} / ${vocabPool.length}`;
+      elBadge.textContent = catLabel(item.cat);
+      const q = laToDe ? item.la : item.de;
+      const a = laToDe ? item.de : item.la;
+
+      if (vocabMode === "flashcard") {
+        document.getElementById("fc-front").textContent = q;
+        document.getElementById("fc-back").textContent = a;
+        document.getElementById("fc-back").hidden = true;
+        document.getElementById("fc-hint").hidden = false;
+      } else if (vocabMode === "mc") {
+        document.getElementById("mc-question").textContent = q;
+        const fb = document.getElementById("mc-feedback");
+        fb.hidden = true;
+        const distractors = VOCAB.filter(v => v !== item)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3)
+          .map(v => laToDe ? v.de : v.la);
+        const options = [a, ...distractors].sort(() => Math.random() - 0.5);
+        const container = document.getElementById("mc-options");
+        container.innerHTML = "";
+        let answered = false;
+        options.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn mc-option";
+          btn.textContent = opt;
+          btn.addEventListener("click", () => {
+            if (answered) return;
+            answered = true;
+            const ok = opt === a;
+            recordScore(ok);
+            btn.classList.add(ok ? "is-correct" : "is-wrong");
+            if (!ok) {
+              [...container.children].forEach(c => {
+                if (c.textContent === a) c.classList.add("is-correct");
+              });
+            }
+            fb.className = `feedback ${ok ? "ok" : "err"}`;
+            fb.textContent = ok ? "Richtig! 🎉" : `Nicht ganz. Richtig ist: ${a}`;
+            fb.hidden = false;
+          });
+          container.appendChild(btn);
+        });
+      } else {
+        document.getElementById("wr-question").textContent = q;
+        document.getElementById("wr-input").value = "";
+        document.getElementById("wr-feedback").hidden = true;
+      }
+    }
+
+    const fcBox = document.getElementById("flashcard-box");
+    function flipCard() {
+      const back = document.getElementById("fc-back");
+      const hint = document.getElementById("fc-hint");
+      const show = back.hidden;
+      back.hidden = !show;
+      hint.hidden = show;
+    }
+    fcBox.addEventListener("click", flipCard);
+    fcBox.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); flipCard(); }
+    });
+
+    document.getElementById("fc-prev").addEventListener("click", () => {
+      vocabIdx = (vocabIdx - 1 + vocabPool.length) % vocabPool.length;
+      renderVocab();
+    });
+    document.getElementById("fc-again").addEventListener("click", () => {
+      vocabIdx = (vocabIdx + 1) % vocabPool.length;
+      renderVocab();
+    });
+    document.getElementById("fc-known").addEventListener("click", () => {
+      recordScore(true);
+      vocabIdx = (vocabIdx + 1) % vocabPool.length;
+      renderVocab();
+    });
+
+    document.getElementById("mc-next").addEventListener("click", () => {
+      vocabIdx = (vocabIdx + 1) % vocabPool.length;
+      renderVocab();
+    });
+    document.getElementById("wr-next").addEventListener("click", () => {
+      vocabIdx = (vocabIdx + 1) % vocabPool.length;
+      renderVocab();
+    });
+
+    document.getElementById("wr-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const item = vocabPool[vocabIdx];
+      const expectedRaw = laToDe ? item.de : item.la;
+      const userVal = normalize(document.getElementById("wr-input").value);
+      if (!userVal) return;
+      const acceptedParts = expectedRaw.split(/[;,/]/).map(s => normalize(s.replace(/\(.*?\)/g, "")));
+      const fullNorm = normalize(expectedRaw);
+      const isOk = userVal === fullNorm || acceptedParts.some(p => p.length >= 2 && (userVal === p || (userVal.length >= 4 && p.includes(userVal))));
+      recordScore(isOk);
+      const fb = document.getElementById("wr-feedback");
+      fb.className = `feedback ${isOk ? "ok" : "err"}`;
+      fb.textContent = isOk ? `Richtig! (${expectedRaw})` : `Richtige Lösung: ${expectedRaw}`;
+      fb.hidden = false;
+    });
+
+    elCat.addEventListener("change", refreshPool);
+    elDir.addEventListener("click", () => {
+      laToDe = !laToDe;
+      elDir.textContent = laToDe ? "Latein → Deutsch" : "Deutsch → Latein";
+      elDir.setAttribute("aria-pressed", String(!laToDe));
+      renderVocab();
+    });
+    document.getElementById("mode-flashcard").addEventListener("click", () => setVocabMode("flashcard"));
+    document.getElementById("mode-mc").addEventListener("click", () => setVocabMode("mc"));
+    document.getElementById("mode-write").addEventListener("click", () => setVocabMode("write"));
+
+    // ===================== GRAMMAR SUBVIEWS =====================
+    const gViewButtons = [...document.querySelectorAll("[data-gview]")];
+    const gViews = ["rules", "hinkelstein", "irrlaeufer", "plq"];
+    gViewButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.gview;
+        gViewButtons.forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        gViews.forEach(v => {
+          document.getElementById(`gview-${v}`).hidden = v !== target;
+        });
+      });
+    });
+
+    // --- Hinkelstein Futur ---
+    let hkIdx = 0;
+    let hkSelectedBin = null;
+    const hkBins = [...document.querySelectorAll(".hk-bin")];
+
+    function renderHinkelstein() {
+      const item = HINKELSTEIN_VERBS[hkIdx];
+      document.getElementById("hk-progress").textContent = `Verb ${hkIdx + 1} / ${HINKELSTEIN_VERBS.length}`;
+      document.getElementById("hk-word").textContent = item.given;
+      document.getElementById("hk-hint").textContent = `Grundform: ${item.inf}`;
+      document.getElementById("hk-input").value = "";
+      document.getElementById("hk-feedback").hidden = true;
+      hkSelectedBin = null;
+      hkBins.forEach(b => b.setAttribute("aria-pressed", "false"));
+    }
+
+    hkBins.forEach(b => {
+      b.addEventListener("click", () => {
+        hkSelectedBin = b.dataset.bin;
+        hkBins.forEach(other => other.setAttribute("aria-pressed", String(other === b)));
+      });
+    });
+
+    document.getElementById("hk-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const item = HINKELSTEIN_VERBS[hkIdx];
+      const typed = normalize(document.getElementById("hk-input").value);
+      const fb = document.getElementById("hk-feedback");
+      if (!hkSelectedBin) {
+        fb.className = "feedback err";
+        fb.textContent = "Bitte wähle zuerst den passenden Hinkelstein aus.";
+        fb.hidden = false;
+        return;
+      }
+      const binOk = hkSelectedBin === item.bin;
+      const formOk = typed === item.future;
+      const bothOk = binOk && formOk;
+      recordScore(bothOk);
+      fb.className = `feedback ${bothOk ? "ok" : "err"}`;
+      const binName = item.bin === "bo" ? "b-, bi-, bu-" : item.bin === "ae" ? "a-, e-" : "Sonderform (esse)";
+      fb.textContent = bothOk
+        ? `Perfekt! „${item.future}“ gehört in den Hinkelstein „${binName}“.`
+        : `Lösung: Hinkelstein „${binName}“ → ${item.future}`;
+      fb.hidden = false;
+    });
+
+    document.getElementById("hk-prev").addEventListener("click", () => {
+      hkIdx = (hkIdx - 1 + HINKELSTEIN_VERBS.length) % HINKELSTEIN_VERBS.length;
+      renderHinkelstein();
+    });
+    document.getElementById("hk-next").addEventListener("click", () => {
+      hkIdx = (hkIdx + 1) % HINKELSTEIN_VERBS.length;
+      renderHinkelstein();
+    });
+
+    // --- Irrläufer ---
+    const irrSolved = {};
+    function renderIrrlaeufer() {
+      const solEl = document.getElementById("irr-solution");
+      solEl.innerHTML = "";
+      IRRLAEUFER_ORDER.forEach(rowNum => {
+        const box = document.createElement("div");
+        box.className = "letter-box" + (irrSolved[rowNum] ? " solved" : "");
+        box.textContent = irrSolved[rowNum] || rowNum;
+        solEl.appendChild(box);
+      });
+
+      const rowsEl = document.getElementById("irr-rows");
+      rowsEl.innerHTML = "";
+      IRRLAEUFER_ROWS.forEach(row => {
+        const card = document.createElement("div");
+        card.style.border = "1px solid var(--border)";
+        card.style.borderRadius = "10px";
+        card.style.padding = "0.75rem";
+        const title = document.createElement("div");
+        title.innerHTML = `<strong>Zeile ${row.num}</strong>`;
+        card.appendChild(title);
+
+        const grid = document.createElement("div");
+        grid.className = "mc-grid";
+        grid.style.marginTop = "0.5rem";
+
+        const fb = document.createElement("div");
+        fb.className = "feedback";
+        fb.style.marginTop = "0.5rem";
+        fb.hidden = !irrSolved[row.num];
+        if (irrSolved[row.num]) {
+          fb.classList.add("ok");
+          fb.textContent = `Richtig (${row.answer})! ${row.reason}`;
+        }
+
+        row.items.forEach(it => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "btn mc-option";
+          if (irrSolved[row.num] && it.l === row.answer) btn.classList.add("is-correct");
+          btn.textContent = `${it.w} [${it.l}]`;
+          btn.addEventListener("click", () => {
+            const ok = it.l === row.answer;
+            recordScore(ok);
+            if (ok) {
+              irrSolved[row.num] = it.l;
+              renderIrrlaeufer();
+            } else {
+              btn.classList.add("is-wrong");
+              fb.className = "feedback err";
+              fb.textContent = `„${it.w}“ ist hier nicht der Irrläufer. Tipp: Achte auf das Tempus!`;
+              fb.hidden = false;
+            }
+          });
+          grid.appendChild(btn);
+        });
+        card.appendChild(grid);
+        card.appendChild(fb);
+        rowsEl.appendChild(card);
+      });
+    }
+
+    // --- Plusquamperfekt & Formen ---
+    let plqIdx = 0;
+    function renderPlq() {
+      const item = GRAMMAR_DRILLS[plqIdx];
+      document.getElementById("plq-counter").textContent = `Aufgabe ${plqIdx + 1} / ${GRAMMAR_DRILLS.length}`;
+      document.getElementById("plq-prompt").textContent = item.prompt;
+      const fb = document.getElementById("plq-feedback");
+      fb.hidden = true;
+
+      const correctText = item.options[item.correct];
+      const shuffled = [...item.options].sort(() => Math.random() - 0.5);
+      const container = document.getElementById("plq-options");
+      container.innerHTML = "";
+      let answered = false;
+
+      shuffled.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn mc-option";
+        btn.textContent = opt;
+        btn.addEventListener("click", () => {
+          if (answered) return;
+          answered = true;
+          const ok = opt === correctText;
+          recordScore(ok);
+          btn.classList.add(ok ? "is-correct" : "is-wrong");
+          if (!ok) {
+            [...container.children].forEach(c => {
+              if (c.textContent === correctText) c.classList.add("is-correct");
+            });
+          }
+          fb.className = `feedback ${ok ? "ok" : "err"}`;
+          fb.textContent = `${ok ? "Richtig!" : "Nicht ganz."} ${item.explain}`;
+          fb.hidden = false;
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    document.getElementById("plq-next").addEventListener("click", () => {
+      plqIdx = (plqIdx + 1) % GRAMMAR_DRILLS.length;
+      renderPlq();
+    });
+
+    // ===================== TRANSLATIONS (23T) =====================
+    let trIdx = 0;
+    const trDone = new Set();
+
+    function renderTranslation() {
+      const item = TRANSLATIONS[trIdx];
+      document.getElementById("tr-counter").textContent = `Abschnitt ${trIdx + 1} / ${TRANSLATIONS.length}`;
+      document.getElementById("tr-done-count").textContent = `${trDone.size} / ${TRANSLATIONS.length} geübt`;
+      document.getElementById("tr-progress-fill").style.width = `${(trDone.size / TRANSLATIONS.length) * 100}%`;
+      document.getElementById("tr-latin").textContent = item.la;
+      document.getElementById("tr-hints").textContent = item.hints;
+      document.getElementById("tr-input").value = "";
+      document.getElementById("tr-solution").hidden = true;
+    }
+
+    document.getElementById("tr-check").addEventListener("click", () => {
+      const sol = document.getElementById("tr-solution");
+      sol.textContent = `Musterlösung: ${TRANSLATIONS[trIdx].de}`;
+      sol.hidden = false;
+    });
+
+    document.getElementById("tr-mark-done").addEventListener("click", () => {
+      trDone.add(trIdx);
+      recordScore(true);
+      trIdx = (trIdx + 1) % TRANSLATIONS.length;
+      renderTranslation();
+    });
+
+    document.getElementById("tr-prev").addEventListener("click", () => {
+      trIdx = (trIdx - 1 + TRANSLATIONS.length) % TRANSLATIONS.length;
+      renderTranslation();
+    });
+    document.getElementById("tr-next").addEventListener("click", () => {
+      trIdx = (trIdx + 1) % TRANSLATIONS.length;
+      renderTranslation();
+    });
+
+    // Hide iOS Quick Look warning when JS executes normally
+    const iosWarn = document.getElementById("ios-preview-warning");
+    if (iosWarn) iosWarn.hidden = true;
+
+    // Init all views
+    renderVocab();
+    renderHinkelstein();
+    renderIrrlaeufer();
+    renderPlq();
+    renderTranslation();
+  </script>
+</body>
+</html>
