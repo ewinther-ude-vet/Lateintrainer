@@ -510,6 +510,42 @@
       clip: rect(0 0 0 0);
       white-space: nowrap;
     }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+
+    @container (inline-size > 34rem) {
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .field-hint {
+      font-size: 0.82rem;
+      margin-top: 0.2rem;
+      font-weight: 600;
+    }
+
+    input.is-ok-input {
+      border-color: var(--ok);
+      background: var(--ok-soft);
+    }
+
+    input.is-err-input {
+      border-color: var(--err);
+      background: var(--err-soft);
+    }
   </style>
 </head>
 <body>
@@ -771,6 +807,48 @@
     <!-- TAB 4: FORMENTABELLEN -->
     <div role="tabpanel" id="panel-tables" aria-labelledby="tab-tables" hidden="until-found">
       <div class="panel-inner">
+        <!-- Interactive 5-Tense Table Trainer -->
+        <section class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <h2>✍️ 5-Tempora-Tabellen-Trainer (wie im Test)</h2>
+            <span class="tag" id="ft-counter">Verb 1 / 8</span>
+          </div>
+          <p id="ft-verb-info" style="margin-bottom: 0.75rem; font-weight: 600;"></p>
+          <form id="ft-form" class="panel-inner" style="gap: 0.75rem;">
+            <div class="form-grid" id="ft-fields"></div>
+            <div class="toolbar" style="justify-content: space-between;">
+              <button type="submit" class="btn btn-primary">Alle 5 Formen prüfen</button>
+              <div class="toolbar">
+                <button type="button" class="btn btn-ghost" id="ft-prev">← Zurück</button>
+                <button type="button" class="btn btn-ghost" id="ft-next">Nächstes Verb →</button>
+              </div>
+            </div>
+          </form>
+          <div id="ft-feedback" class="feedback" hidden style="margin-top: 0.75rem;"></div>
+        </section>
+
+        <!-- Interactive Tense Recognition (including 2 solutions!) -->
+        <section class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+            <h2>🎯 Tempus erkennen (Achtung: auch 2 Lösungen!)</h2>
+            <span class="tag" id="trc-counter">Form 1 / 8</span>
+          </div>
+          <p>Wähle <strong>alle</strong> passenden Tempora aus (manche Formen sind ohne Längenstriche zweideutig!).</p>
+          <div class="latin-quote" id="trc-word" style="font-size: 1.35rem; font-weight: 700; text-align: center; margin-bottom: 0.75rem;"></div>
+          <div class="toolbar" id="trc-tenses" style="justify-content: center; margin-bottom: 0.85rem;">
+            <button type="button" class="btn trc-btn" data-tense="Präs." aria-pressed="false">Präs.</button>
+            <button type="button" class="btn trc-btn" data-tense="Impf." aria-pressed="false">Impf.</button>
+            <button type="button" class="btn trc-btn" data-tense="Fut." aria-pressed="false">Fut.</button>
+            <button type="button" class="btn trc-btn" data-tense="Perf." aria-pressed="false">Perf.</button>
+            <button type="button" class="btn trc-btn" data-tense="Plqpf." aria-pressed="false">Plqpf.</button>
+          </div>
+          <div class="toolbar" style="justify-content: space-between;">
+            <button type="button" class="btn btn-primary" id="trc-check">Prüfen</button>
+            <button type="button" class="btn btn-ghost" id="trc-next">Nächste Form →</button>
+          </div>
+          <div id="trc-feedback" class="feedback" hidden style="margin-top: 0.75rem;"></div>
+        </section>
+
         <section class="card">
           <h2>Formentabelle: <em>esse, sum, fuī</em> – sein</h2>
           <div class="table-wrapper responsive-stack" tabindex="0" role="region" aria-labelledby="cap-esse">
@@ -1593,6 +1671,193 @@
       renderTranslation();
     });
 
+    // ===================== FORMENTABELLEN-TRAINER =====================
+    const FORM_TABLE_DRILLS = [
+      {
+        verb: "flectere", info: "kons. Konj., Perfekt: flexī · Gesucht: 1. Person Singular",
+        tip: "kons. Konj. → Imperfekt mit -ēbam, Futur mit 1× a, 5× e (flectam)!",
+        forms: [
+          { label: "Präsens", answers: ["flecto"] },
+          { label: "Imperfekt", answers: ["flectebam"] },
+          { label: "Futur I", answers: ["flectam"] },
+          { label: "Perfekt", answers: ["flexi"] },
+          { label: "Plusquamperfekt", answers: ["flexeram"] }
+        ]
+      },
+      {
+        verb: "redīre", info: "Kompositum von īre, Perfekt: rediī · Gesucht: 3. Person Plural",
+        tip: "īre-Komposita → Präsens redeunt, Impf. redībant, Fut. redībunt, Plqpf. redierant (ohne extra d!).",
+        forms: [
+          { label: "Präsens", answers: ["redeunt"] },
+          { label: "Imperfekt", answers: ["redibant"] },
+          { label: "Futur I", answers: ["redibunt"] },
+          { label: "Perfekt", answers: ["redierunt"] },
+          { label: "Plusquamperfekt", answers: ["redierant"] }
+        ]
+      },
+      {
+        verb: "prōspicere", info: "gem. Konj., Perfekt: prōspexī · Gesucht: 1. Person Plural",
+        tip: "gemischte Konj. behält das -i- im Impf. (-iēbāmus) und Futur (-iēmus)!",
+        forms: [
+          { label: "Präsens", answers: ["prospicimus"] },
+          { label: "Imperfekt", answers: ["prospiciebamus"] },
+          { label: "Futur I", answers: ["prospiciemus"] },
+          { label: "Perfekt", answers: ["prospeximus"] },
+          { label: "Plusquamperfekt", answers: ["prospexeramus"] }
+        ]
+      },
+      {
+        verb: "petere", info: "kons. Konj. (Zusatzvokabel), Perfekt: petīvī · Gesucht: 1. Person Plural",
+        tip: "kons. Konj. → Impf. petēbāmus, Futur petēmus.",
+        forms: [
+          { label: "Präsens", answers: ["petimus"] },
+          { label: "Imperfekt", answers: ["petebamus"] },
+          { label: "Futur I", answers: ["petemus"] },
+          { label: "Perfekt", answers: ["petivimus"] },
+          { label: "Plusquamperfekt", answers: ["petiveramus"] }
+        ]
+      },
+      {
+        verb: "fugere", info: "gem. Konj. (Zusatzvokabel), Perfekt: fūgī · Gesucht: 1. Person Singular",
+        tip: "gemischte Konj. → fugiō, fugiēbam, fugiam!",
+        forms: [
+          { label: "Präsens", answers: ["fugio"] },
+          { label: "Imperfekt", answers: ["fugiebam"] },
+          { label: "Futur I", answers: ["fugiam"] },
+          { label: "Perfekt", answers: ["fugi"] },
+          { label: "Plusquamperfekt", answers: ["fugeram"] }
+        ]
+      },
+      {
+        verb: "exīre", info: "Kompositum von īre, Perfekt: exiī · Gesucht: 2. Person Plural",
+        tip: "īre → exītis, exībātis, exībitis, exiistis/exīstis, exierātis.",
+        forms: [
+          { label: "Präsens", answers: ["exitis"] },
+          { label: "Imperfekt", answers: ["exibatis"] },
+          { label: "Futur I", answers: ["exibitis"] },
+          { label: "Perfekt", answers: ["exiistis", "existis"] },
+          { label: "Plusquamperfekt", answers: ["exieratis"] }
+        ]
+      },
+      {
+        verb: "esse", info: "Hilfsverb, Perfekt: fuī · Gesucht: 3. Person Plural",
+        tip: "esse → sunt, erant, erunt, fuērunt, fuerant.",
+        forms: [
+          { label: "Präsens", answers: ["sunt"] },
+          { label: "Imperfekt", answers: ["erant"] },
+          { label: "Futur I", answers: ["erunt"] },
+          { label: "Perfekt", answers: ["fuerunt"] },
+          { label: "Plusquamperfekt", answers: ["fuerant"] }
+        ]
+      },
+      {
+        verb: "monēre", info: "e-Konj. (Zusatzvokabel), Perfekt: monuī · Gesucht: 2. Person Singular",
+        tip: "e-Konj. → Futur mit -bo/-bi-/-bu-: monēbis!",
+        forms: [
+          { label: "Präsens", answers: ["mones"] },
+          { label: "Imperfekt", answers: ["monebas"] },
+          { label: "Futur I", answers: ["monebis"] },
+          { label: "Perfekt", answers: ["monuisti"] },
+          { label: "Plusquamperfekt", answers: ["monueras"] }
+        ]
+      }
+    ];
+
+    let ftIdx = 0;
+    function renderFormTableDrill() {
+      const item = FORM_TABLE_DRILLS[ftIdx];
+      document.getElementById("ft-counter").textContent = `Verb ${ftIdx + 1} / ${FORM_TABLE_DRILLS.length}`;
+      document.getElementById("ft-verb-info").textContent = `${item.verb} (${item.info})`;
+      const fieldsEl = document.getElementById("ft-fields");
+      fieldsEl.innerHTML = "";
+      item.forms.forEach((f, idx) => {
+        const div = document.createElement("div");
+        div.className = "field-group";
+        const id = `ft-in-${idx}`;
+        div.innerHTML = `<label for="${id}">${f.label}</label><input type="text" id="${id}" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="${f.label} eingeben..."><div class="field-hint" id="ft-hint-${idx}" hidden></div>`;
+        fieldsEl.appendChild(div);
+      });
+      document.getElementById("ft-feedback").hidden = true;
+    }
+
+    document.getElementById("ft-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const item = FORM_TABLE_DRILLS[ftIdx];
+      let correctCount = 0;
+      item.forms.forEach((f, idx) => {
+        const inp = document.getElementById(`ft-in-${idx}`);
+        const hint = document.getElementById(`ft-hint-${idx}`);
+        const val = normalize(inp.value);
+        const ok = f.answers.includes(val);
+        if (ok) correctCount++;
+        inp.classList.remove("is-ok-input", "is-err-input");
+        inp.classList.add(ok ? "is-ok-input" : "is-err-input");
+        hint.textContent = ok ? "✓ Richtig" : `Richtig: ${f.answers[0]}`;
+        hint.style.color = ok ? "var(--ok)" : "var(--err)";
+        hint.hidden = false;
+      });
+      const allOk = correctCount === 5;
+      recordScore(allOk);
+      const fb = document.getElementById("ft-feedback");
+      fb.className = `feedback ${allOk ? "ok" : "err"}`;
+      fb.textContent = `${correctCount} / 5 richtig! Tipp: ${item.tip}`;
+      fb.hidden = false;
+    });
+
+    document.getElementById("ft-prev").addEventListener("click", () => {
+      ftIdx = (ftIdx - 1 + FORM_TABLE_DRILLS.length) % FORM_TABLE_DRILLS.length;
+      renderFormTableDrill();
+    });
+    document.getElementById("ft-next").addEventListener("click", () => {
+      ftIdx = (ftIdx + 1) % FORM_TABLE_DRILLS.length;
+      renderFormTableDrill();
+    });
+
+    // --- Ambiguous Tense Recognition ---
+    const TENSE_REC_ITEMS = [
+      { word: "pervenit (pervenīre)", expected: ["Präs.", "Perf."], explain: "Ohne Längenstrich sind Präsens (pervenit) und Dehnungsperfekt (pervēnit) identisch!" },
+      { word: "statuit (statuere)", expected: ["Präs.", "Perf."], explain: "statuit ist sowohl 3. Sg. Präsens als auch 3. Sg. Perfekt (statuī → statuit)." },
+      { word: "defendit (dēfendere)", expected: ["Präs.", "Perf."], explain: "dēfendere bildet das Perfekt ohne Stammveränderung → defendit = Präsens UND Perfekt!" },
+      { word: "fugiemus (fugere)", expected: ["Fut."], explain: "gemischte Konjugation mit -iē- + -mus = 1. Pl. Futur I." },
+      { word: "redibant (redīre)", expected: ["Impf."], explain: "īre-Kompositum mit -ībam → 3. Pl. Imperfekt." },
+      { word: "flexeras (flectere)", expected: ["Plqpf."], explain: "Perfektstamm flex- + -era- + -s = 2. Sg. Plusquamperfekt." },
+      { word: "exierunt (exīre)", expected: ["Perf."], explain: "Perfektstamm exi- + -ērunt = 3. Pl. Perfekt." },
+      { word: "erimus (esse)", expected: ["Fut."], explain: "Futur I von esse (erō, eris, erit, erimus...)." }
+    ];
+    let trcIdx = 0;
+    const trcBtns = [...document.querySelectorAll(".trc-btn")];
+
+    function renderTrc() {
+      const item = TENSE_REC_ITEMS[trcIdx];
+      document.getElementById("trc-counter").textContent = `Form ${trcIdx + 1} / ${TENSE_REC_ITEMS.length}`;
+      document.getElementById("trc-word").textContent = item.word;
+      trcBtns.forEach(b => b.setAttribute("aria-pressed", "false"));
+      document.getElementById("trc-feedback").hidden = true;
+    }
+
+    trcBtns.forEach(b => {
+      b.addEventListener("click", () => {
+        const cur = b.getAttribute("aria-pressed") === "true";
+        b.setAttribute("aria-pressed", String(!cur));
+      });
+    });
+
+    document.getElementById("trc-check").addEventListener("click", () => {
+      const item = TENSE_REC_ITEMS[trcIdx];
+      const chosen = trcBtns.filter(b => b.getAttribute("aria-pressed") === "true").map(b => b.dataset.tense);
+      const ok = chosen.length === item.expected.length && item.expected.every(t => chosen.includes(t));
+      recordScore(ok);
+      const fb = document.getElementById("trc-feedback");
+      fb.className = `feedback ${ok ? "ok" : "err"}`;
+      fb.textContent = `${ok ? "Richtig!" : `Richtige Lösung: ${item.expected.join(" und ")}.`} ${item.explain}`;
+      fb.hidden = false;
+    });
+
+    document.getElementById("trc-next").addEventListener("click", () => {
+      trcIdx = (trcIdx + 1) % TENSE_REC_ITEMS.length;
+      renderTrc();
+    });
+
     // Hide iOS Quick Look warning when JS executes normally
     const iosWarn = document.getElementById("ios-preview-warning");
     if (iosWarn) iosWarn.hidden = true;
@@ -1603,6 +1868,8 @@
     renderIrrlaeufer();
     renderPlq();
     renderTranslation();
+    renderFormTableDrill();
+    renderTrc();
   </script>
 </body>
 </html>
